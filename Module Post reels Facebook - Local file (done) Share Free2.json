@@ -1,0 +1,717 @@
+{
+  "name": "Module Post reels Facebook - Local file (done) Share Free",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2016,
+        208
+      ],
+      "id": "91a89468-d949-4722-a378-4b3fac34b7a2",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Get Video List').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -288,
+        192
+      ],
+      "id": "e5310d2f-7bae-4898-857a-396ce9aa65ac",
+      "name": "Download Video",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bxU1s6wdj9qrtrKt",
+          "name": "Google Drive_PostFacebook"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $('Lấy Trạng Thái Trong File Google Sheet').item.json['Tên Video'] }}.mp4",
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1o1S90tbnzHq0lXk8Rejg8FwLrtbAPSeM",
+            "mode": "list",
+            "cachedResultName": "00.Video_N8n_1",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1o1S90tbnzHq0lXk8Rejg8FwLrtbAPSeM"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -912,
+        208
+      ],
+      "id": "c32c474c-c8a3-42c1-a662-ded9838e3bc2",
+      "name": "Get Video List",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bxU1s6wdj9qrtrKt",
+          "name": "Google Drive_PostFacebook"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A",
+          "mode": "list",
+          "cachedResultName": "03.PostFBFanpage",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1744,
+        208
+      ],
+      "id": "acd130f9-39eb-45b6-8fc7-32e3fba5bfe8",
+      "name": "Lấy Trạng Thái Trong File Google Sheet",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uDxWOap6tecKnarG",
+          "name": "Google Sheets account 250"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A",
+          "mode": "list",
+          "cachedResultName": "03.PostFBFanpage",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Pro",
+            "row_number": "={{ $('Lấy Trạng Thái Trong File Google Sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Tiêu Đề",
+              "displayName": "Tiêu Đề",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tên Video",
+              "displayName": "Tên Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -1168,
+        208
+      ],
+      "id": "18e8df16-6f97-4e0e-84a8-a9a2b1f3aa98",
+      "name": "Cập Nhật Trạng Thái Trong Google Sheet",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uDxWOap6tecKnarG",
+          "name": "Google Sheets account 250"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "495919ca-ed10-4237-bd79-c42098b08fea",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Run",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1488,
+        208
+      ],
+      "id": "a93d42e4-4cdd-4b2d-be9f-7a4531003f6f",
+      "name": "Kiểm tra trạng thái của Video"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "396dc159-9a4e-4931-b321-d997d1072107",
+              "leftValue": "={{ $('Cập Nhật Trạng Thái Trong Google Sheet').item.json.Status }}",
+              "rightValue": "Pro",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -592,
+        208
+      ],
+      "id": "41636a14-d8e9-4737-a35d-23a34de8c7ef",
+      "name": "Cập nhật trạng thái của video"
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "video_reels",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "upload_phase",
+                "value": "start"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        272,
+        0
+      ],
+      "id": "01006286-a568-4d52-8d95-50f5c657cbb3",
+      "name": "Upload Session",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "knHbndqeYdExTNA7",
+          "name": "Facebook Graph account 11_New"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Get Video List').item.json.id }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1bAGsjCd2hL3iu6JMW5fbU5QG7oK000EV",
+          "mode": "list",
+          "cachedResultName": "00. Video_Removed",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1bAGsjCd2hL3iu6JMW5fbU5QG7oK000EV"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1728,
+        144
+      ],
+      "id": "c95dd2ac-0d6d-499c-9e78-60e9e636920e",
+      "name": "Google Drive",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "bxU1s6wdj9qrtrKt",
+          "name": "Google Drive_PostFacebook"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A",
+          "mode": "list",
+          "cachedResultName": "03.PostFBFanpage",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trang tính1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_aA18LZsXdcmh5asDhbIbpZjXezF6x-8zL-bDsQ-m5A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Succses",
+            "row_number": "={{ $('Cập Nhật Trạng Thái Trong Google Sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Tiêu Đề",
+              "displayName": "Tiêu Đề",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Tên Video",
+              "displayName": "Tên Video",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1360,
+        144
+      ],
+      "id": "e46709a0-46e9-4f6a-a6d7-b2388fe5ae0c",
+      "name": "Cập Nhật Trạng Thái Tải Video Thành Công Trong Google Sheet",
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uDxWOap6tecKnarG",
+          "name": "Google Sheets account 250"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "06a2ba3a-d9af-4ce5-b811-1a0ef14db6ed",
+              "name": "flie_size",
+              "value": "={{ $binary.data.fileSize.split(\" \")[0] * 100000 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "da6382ed-071d-4390-80cd-dec85808e060",
+      "name": "Lấy File Size Video"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        496,
+        160
+      ],
+      "id": "db29d07b-c8e7-4405-96fe-9a85533fa3af",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.upload_url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{ $('Lấy File Size Video').item.json.flie_size }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        160
+      ],
+      "id": "474be5ea-f76b-40f8-8fd6-19e511eecb07",
+      "name": "Upload Local (Theo tài liệu Facebook)",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "knHbndqeYdExTNA7",
+          "name": "Facebook Graph account 11_New"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpRequestMethod": "POST",
+        "graphApiVersion": "v23.0",
+        "node": "me",
+        "edge": "video_reels",
+        "options": {
+          "queryParameters": {
+            "parameter": [
+              {
+                "name": "video_id",
+                "value": "={{ $('Upload Session').item.json.video_id }}"
+              },
+              {
+                "name": "upload_phase",
+                "value": "finish"
+              },
+              {
+                "name": "video_state",
+                "value": "PUBLISHED"
+              },
+              {
+                "name": "description",
+                "value": "={{ $('Lấy Trạng Thái Trong File Google Sheet').item.json['Tiêu Đề'] }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "typeVersion": 1,
+      "position": [
+        1008,
+        160
+      ],
+      "id": "1d1a9abe-0031-4596-b574-034e79b440ca",
+      "name": "Facebook Graph API",
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "knHbndqeYdExTNA7",
+          "name": "Facebook Graph account 11_New"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Lấy Trạng Thái Trong File Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Lấy File Size Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video List": {
+      "main": [
+        [
+          {
+            "node": "Cập nhật trạng thái của video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy Trạng Thái Trong File Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra trạng thái của Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cập Nhật Trạng Thái Trong Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Get Video List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra trạng thái của Video": {
+      "main": [
+        [
+          {
+            "node": "Cập Nhật Trạng Thái Trong Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cập nhật trạng thái của video": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Session": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cập Nhật Trạng Thái Tải Video Thành Công Trong Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy File Size Video": {
+      "main": [
+        [
+          {
+            "node": "Upload Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload Local (Theo tài liệu Facebook)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Local (Theo tài liệu Facebook)": {
+      "main": [
+        [
+          {
+            "node": "Facebook Graph API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Graph API": {
+      "main": [
+        [
+          {
+            "node": "Cập Nhật Trạng Thái Tải Video Thành Công Trong Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "de377b12-3026-4a3e-b79e-d412e46140dc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "94a383c02457267bcc44878635a0fa02b7d3206c5479bfc8890faa812e2bbd97"
+  },
+  "id": "xzmjco4TPjBcnb2K",
+  "tags": []
+}
